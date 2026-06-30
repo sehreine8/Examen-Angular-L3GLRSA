@@ -1,66 +1,208 @@
-<section class="page-header">
-  <div>
-    <p class="eyebrow">Espace client</p>
-    <h1>Historique</h1>
-    <p class="subtitle">Mouvements du compte {{ clientContext.phoneNumber() }}</p>
+<div class="transactions-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header-modern">
+
+    <div>
+
+      <span class="badge-title">
+        BADWALLET
+      </span>
+
+      <h2>
+        Historique
+      </h2>
+
+      <p>
+        {{ clientContext.phoneNumber() }}
+      </p>
+
+    </div>
+
+    <button class="refresh-btn" (click)="loadTransactions()" [disabled]="isLoading()">
+      <i class="fa-solid fa-rotate-right"></i>
+      Actualiser
+    </button>
+
   </div>
-  <button type="button" (click)="loadTransactions()" [disabled]="isLoading()">Actualiser</button>
-</section>
 
-<section class="filters-panel">
-  <label>
-    <span>Type</span>
-    <select [ngModel]="typeFilter()" (ngModelChange)="typeFilter.set($event)">
-      <option value="">Tous</option>
-      <option value="DEPOSIT">Depot</option>
-      <option value="WITHDRAW">Retrait</option>
-      <option value="TRANSFER">Transfert</option>
-      <option value="PAYMENT">Paiement</option>
-    </select>
-  </label>
+  <!-- ================= ERREUR ================= -->
 
-  <label>
-    <span>Debut</span>
-    <input type="date" [ngModel]="startDate()" (ngModelChange)="startDate.set($event)" />
-  </label>
+  @if(errorMessage()){
 
-  <label>
-    <span>Fin</span>
-    <input type="date" [ngModel]="endDate()" (ngModelChange)="endDate.set($event)" />
-  </label>
-</section>
+  <div class="alert-card-modern">
 
-@if (errorMessage()) {
-  <div class="alert" role="alert">{{ errorMessage() }}</div>
-}
+    <i class="fa-solid fa-circle-exclamation"></i>
 
-<section class="table-panel">
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Type</th>
-          <th class="amount">Montant</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        @if (isLoading()) {
-          <tr><td colspan="4" class="state-cell">Chargement...</td></tr>
-        } @else if (filteredTransactions().length === 0) {
-          <tr><td colspan="4" class="state-cell">Aucune transaction trouvee.</td></tr>
-        } @else {
+    {{ errorMessage() }}
+
+  </div>
+
+  }
+
+  <!-- ================= FILTRES ================= -->
+
+  <div class="filters-card">
+
+    <h4 class="section-title">
+      Filtres
+    </h4>
+
+    <div class="filters-grid">
+
+      <label>
+
+        <span>Type</span>
+
+        <select [ngModel]="typeFilter()" (ngModelChange)="typeFilter.set($event)">
+
+          <option value="">Tous</option>
+
+          <option value="DEPOSIT">Depot</option>
+
+          <option value="WITHDRAW">Retrait</option>
+
+          <option value="TRANSFER">Transfert</option>
+
+          <option value="PAYMENT">Paiement</option>
+
+        </select>
+
+      </label>
+
+      <label>
+
+        <span>Debut</span>
+
+        <input type="date" [ngModel]="startDate()" (ngModelChange)="startDate.set($event)" />
+
+      </label>
+
+      <label>
+
+        <span>Fin</span>
+
+        <input type="date" [ngModel]="endDate()" (ngModelChange)="endDate.set($event)" />
+
+      </label>
+
+    </div>
+
+  </div>
+
+  <!-- ================= TABLEAU ================= -->
+
+  <div class="table-card">
+
+    <div class="card-header">
+
+      <h4>
+        Transactions
+      </h4>
+
+      <span class="record-count">
+        {{ filteredTransactions().length }} enregistrement(s)
+      </span>
+
+    </div>
+
+    <div class="table-scroll">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Date</th>
+
+            <th>Type</th>
+
+            <th class="amount">Montant</th>
+
+            <th>Description</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @if (isLoading()) {
+
+          <tr>
+
+            <td colspan="4" class="state-cell">
+
+              <i class="fa-solid fa-spinner fa-spin"></i>
+
+              Chargement...
+
+            </td>
+
+          </tr>
+
+          } @else if (filteredTransactions().length === 0) {
+
+          <tr>
+
+            <td colspan="4" class="state-cell">
+
+              <i class="fa-solid fa-inbox"></i>
+
+              Aucune transaction trouvee.
+
+            </td>
+
+          </tr>
+
+          } @else {
+
           @for (transaction of filteredTransactions(); track transaction.id || transaction.reference || $index) {
-            <tr>
-              <td>{{ transactionDate(transaction) ? (transactionDate(transaction) | date: 'dd/MM/yyyy HH:mm') : '-' }}</td>
-              <td>{{ transaction.type || '-' }}</td>
-              <td class="amount">{{ (transaction.amount || 0) | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</td>
-              <td>{{ transaction.description || transaction.senderPhone || transaction.receiverPhone || '-' }}</td>
-            </tr>
+
+          <tr>
+
+            <td>
+
+              {{ transactionDate(transaction) ? (transactionDate(transaction) | date: 'dd/MM/yyyy HH:mm') : '-' }}
+
+            </td>
+
+            <td>
+
+              <span class="badge" [class]="getTransactionBadgeClass(transaction.type)">
+
+                {{ transaction.type || '-' }}
+
+              </span>
+
+            </td>
+
+            <td class="amount" [class]="getAmountClass(transaction.type)">
+
+              {{ (transaction.amount || 0) | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}
+
+            </td>
+
+            <td>
+
+              {{ transaction.description || transaction.senderPhone || transaction.receiverPhone || '-' }}
+
+            </td>
+
+          </tr>
+
           }
-        }
-      </tbody>
-    </table>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
   </div>
-</section>
+
+</div>

@@ -1,75 +1,272 @@
-<section class="page-header">
-  <div>
-    <p class="eyebrow">Espace client</p>
-    <h1>Factures</h1>
-    <p class="subtitle">{{ clientContext.walletCode() }} · factures impayees du mois</p>
+<div class="bills-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header-modern">
+
+    <div>
+
+      <span class="badge-title">
+        BADWALLET
+      </span>
+
+      <h2>
+        Factures
+      </h2>
+
+      <p>
+        {{ clientContext.walletCode() }} · factures impayees du mois
+      </p>
+
+    </div>
+
   </div>
-</section>
 
-<section class="toolbar">
-  <label>
-    <span>Fournisseur</span>
-    <select [ngModel]="unitFilter()" (ngModelChange)="unitFilter.set($event)">
-      <option value="">Tous</option>
-      <option value="WOYAFAL">WOYAFAL</option>
-      <option value="ISM">ISM</option>
-      <option value="SOGEA">SOGEA</option>
-    </select>
-  </label>
-  <button type="button" (click)="loadFactures()" [disabled]="isLoading()">Filtrer</button>
-</section>
+  <!-- ================= ERREUR / SUCCES ================= -->
 
-@if (errorMessage()) {
-  <div class="alert error" role="alert">{{ errorMessage() }}</div>
-}
+  @if (errorMessage()) {
 
-@if (successMessage()) {
-  <div class="alert success" role="status">{{ successMessage() }}</div>
-}
+  <div class="alert-card-modern error">
 
-<section class="table-panel">
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th></th>
-          <th>Reference</th>
-          <th>Unite</th>
-          <th class="amount">Montant</th>
-          <th>Statut</th>
-          <th>Echeance</th>
-        </tr>
-      </thead>
-      <tbody>
-        @if (isLoading()) {
-          <tr><td colspan="6" class="state-cell">Chargement...</td></tr>
-        } @else if (factures().length === 0) {
-          <tr><td colspan="6" class="state-cell">Aucune facture impayee.</td></tr>
-        } @else {
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    {{ errorMessage() }}
+
+  </div>
+
+  }
+
+  @if (successMessage()) {
+
+  <div class="alert-card-modern success">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    {{ successMessage() }}
+
+  </div>
+
+  }
+
+  <!-- ================= FILTRES ================= -->
+
+  <div class="filters-card">
+
+    <h4 class="section-title">
+      Filtres
+    </h4>
+
+    <div class="filters-row">
+
+      <label>
+
+        <span>Fournisseur</span>
+
+        <select [ngModel]="unitFilter()" (ngModelChange)="unitFilter.set($event)">
+
+          <option value="">Tous</option>
+
+          <option value="WOYAFAL">WOYAFAL</option>
+
+          <option value="ISM">ISM</option>
+
+          <option value="SOGEA">SOGEA</option>
+
+        </select>
+
+      </label>
+
+      <button class="filter-btn" (click)="loadFactures()" [disabled]="isLoading()">
+        <i class="fa-solid fa-filter"></i>
+        Filtrer
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ================= TABLEAU ================= -->
+
+  <div class="table-card">
+
+    <div class="card-header">
+
+      <h4>
+        Factures impayees
+      </h4>
+
+      <span class="record-count">
+        {{ factures().length }} facture(s)
+      </span>
+
+    </div>
+
+    <div class="table-scroll">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th></th>
+
+            <th>Reference</th>
+
+            <th>Unite</th>
+
+            <th class="amount">Montant</th>
+
+            <th>Statut</th>
+
+            <th>Echeance</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @if (isLoading()) {
+
+          <tr>
+
+            <td colspan="6" class="state-cell">
+
+              <i class="fa-solid fa-spinner fa-spin"></i>
+
+              Chargement...
+
+            </td>
+
+          </tr>
+
+          } @else if (factures().length === 0) {
+
+          <tr>
+
+            <td colspan="6" class="state-cell">
+
+              <i class="fa-solid fa-inbox"></i>
+
+              Aucune facture impayee.
+
+            </td>
+
+          </tr>
+
+          } @else {
+
           @for (facture of factures(); track facture.reference) {
-            <tr>
-              <td>
-                <input
-                  type="checkbox"
-                  [checked]="selectedReferences().includes(facture.reference)"
-                  (change)="toggleReference(facture.reference, $any($event.target).checked)"
-                />
-              </td>
-              <td>{{ facture.reference }}</td>
-              <td>{{ facture.unit || facture.serviceName || '-' }}</td>
-              <td class="amount">{{ facture.amount | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</td>
-              <td>{{ facture.status || '-' }}</td>
-              <td>{{ facture.dueDate ? (facture.dueDate | date: 'dd/MM/yyyy') : '-' }}</td>
-            </tr>
+
+          <tr>
+
+            <td>
+
+              <input
+
+                type="checkbox"
+
+                class="custom-checkbox"
+
+                [checked]="selectedReferences().includes(facture.reference)"
+
+                (change)="toggleReference(facture.reference, $any($event.target).checked)"
+
+              />
+
+            </td>
+
+            <td>
+
+              <strong>{{ facture.reference }}</strong>
+
+            </td>
+
+            <td>
+
+              {{ facture.unit || facture.serviceName || '-' }}
+
+            </td>
+
+            <td class="amount">
+
+              {{ facture.amount | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}
+
+            </td>
+
+            <td>
+
+              <span class="badge" [class]="getStatusBadgeClass(facture.status)">
+
+                {{ facture.status || '-' }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              {{ facture.dueDate ? (facture.dueDate | date: 'dd/MM/yyyy') : '-' }}
+
+            </td>
+
+          </tr>
+
           }
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <footer class="payment-footer-modern">
+
+      <div class="selected-total">
+
+        <span class="total-label">Total selectionne:</span>
+
+        <strong class="total-amount">
+
+          {{ selectedTotal() | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}
+
+        </strong>
+
+      </div>
+
+      <button
+
+        class="pay-btn"
+
+        type="button"
+
+        (click)="paySelected()"
+
+        [disabled]="isPaying() || selectedReferences().length === 0"
+
+      >
+
+        @if (isPaying()) {
+
+        <i class="fa-solid fa-spinner fa-spin"></i>
+
+        Paiement...
+
+        } @else {
+
+        <i class="fa-solid fa-credit-card"></i>
+
+        Payer la selection
+
         }
-      </tbody>
-    </table>
+
+      </button>
+
+    </footer>
+
   </div>
-  <footer class="payment-footer">
-    <strong>Total selectionne: {{ selectedTotal() | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</strong>
-    <button type="button" (click)="paySelected()" [disabled]="isPaying() || selectedReferences().length === 0">
-      {{ isPaying() ? 'Paiement...' : 'Payer la selection' }}
-    </button>
-  </footer>
-</section>
+
+</div>

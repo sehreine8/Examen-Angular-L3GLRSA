@@ -1,71 +1,186 @@
-<section class="page-header">
-  <div>
-    <p class="eyebrow">Espace agent</p>
-    <h1>Portefeuilles</h1>
-    <p class="subtitle">Liste paginee des portefeuilles BadWallet.</p>
-  </div>
+<div class="wallet-list-page">
 
-  <div class="header-actions">
-    <a class="create-link" href="/admin/wallets/new">Nouveau</a>
-  </div>
-</section>
+  <!-- ================= HEADER ================= -->
 
-@if (errorMessage()) {
-  <div class="alert" role="alert">{{ errorMessage() }}</div>
-}
+  <div class="page-header-modern">
 
-<section class="table-panel" [attr.aria-busy]="isLoading()">
-  <div class="table-toolbar">
-    <strong>{{ totalElements() }} portefeuille(s)</strong>
-    <span>Page {{ page() + 1 }} / {{ totalPages() || 1 }}</span>
-  </div>
+    <div>
 
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Telephone</th>
-          <th>Email</th>
-          <th class="amount-column">Solde</th>
-          <th>Devise</th>
-          <th>Statut</th>
-        </tr>
-      </thead>
-      <tbody>
-        @if (isLoading()) {
-          <tr>
-            <td colspan="6" class="state-cell">Chargement des portefeuilles...</td>
-          </tr>
-        } @else if (wallets().length === 0) {
-          <tr>
-            <td colspan="6" class="state-cell">Aucun portefeuille trouve.</td>
-          </tr>
-        } @else {
-          @for (wallet of wallets(); track trackWallet($index, wallet)) {
-            <tr>
-              <td class="code-cell">{{ wallet.code || wallet.id || '-' }}</td>
-              <td>{{ wallet.phoneNumber || '-' }}</td>
-              <td>{{ wallet.email || '-' }}</td>
-              <td class="amount-column">
-                {{ formatBalance(wallet) | currency: (wallet.currency || 'XOF') : 'symbol' : '1.0-0' : 'fr-SN' }}
-              </td>
-              <td>{{ wallet.currency || 'XOF' }}</td>
-              <td>
-                <span class="status">{{ wallet.status || 'Actif' }}</span>
-              </td>
-            </tr>
-          }
-        }
-      </tbody>
-    </table>
-  </div>
+      <span class="badge-title">
+        BADWALLET
+      </span>
 
-  <footer class="pagination">
-    <span>Affichage {{ firstItem() }}-{{ lastItem() }} sur {{ totalElements() }}</span>
-    <div class="pagination-actions">
-      <button type="button" (click)="previousPage()" [disabled]="!canGoPrevious()">Precedent</button>
-      <button type="button" (click)="nextPage()" [disabled]="!canGoNext()">Suivant</button>
+      <h2>
+        Portefeuilles
+      </h2>
+
+      <p>
+        Liste paginee des portefeuilles BadWallet.
+      </p>
+
     </div>
-  </footer>
-</section>
+
+    <a class="create-btn" routerLink="/admin/wallets/new">
+      <i class="fa-solid fa-plus"></i>
+      Nouveau portefeuille
+    </a>
+
+  </div>
+
+  <!-- ================= ERREUR ================= -->
+
+  @if (errorMessage()) {
+
+  <div class="alert-card-modern error">
+
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    {{ errorMessage() }}
+
+  </div>
+
+  }
+
+  <!-- ================= TABLEAU ================= -->
+
+  <div class="table-card">
+
+    <div class="card-header">
+
+      <h4>
+        Portefeuilles
+      </h4>
+
+      <span class="record-count">
+        {{ totalElements() }} portefeuille(s)
+      </span>
+
+    </div>
+
+    <div class="table-toolbar-modern">
+
+      <span>Page {{ page() + 1 }} / {{ totalPages() || 1 }}</span>
+
+    </div>
+
+    <div class="table-scroll">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Code</th>
+
+            <th>Telephone</th>
+
+            <th>Email</th>
+
+            <th class="amount-column">Solde</th>
+
+            <th>Devise</th>
+
+            <th>Statut</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @if (isLoading()) {
+
+          <tr>
+
+            <td colspan="6" class="state-cell">
+
+              <i class="fa-solid fa-spinner fa-spin"></i>
+
+              Chargement des portefeuilles...
+
+            </td>
+
+          </tr>
+
+          } @else if (wallets().length === 0) {
+
+          <tr>
+
+            <td colspan="6" class="state-cell">
+
+              <i class="fa-solid fa-inbox"></i>
+
+              Aucun portefeuille trouve.
+
+            </td>
+
+          </tr>
+
+          } @else {
+
+          @for (wallet of wallets(); track trackWallet($index, wallet)) {
+
+          <tr>
+
+            <td class="code-cell">{{ wallet.code || wallet.id || '-' }}</td>
+
+            <td>{{ wallet.phoneNumber || '-' }}</td>
+
+            <td>{{ wallet.email || '-' }}</td>
+
+            <td class="amount-column">
+
+              {{ formatBalance(wallet) | currency: (wallet.currency || 'XOF') : 'symbol' : '1.0-0' : 'fr-SN' }}
+
+            </td>
+
+            <td>{{ wallet.currency || 'XOF' }}</td>
+
+            <td>
+
+              <span class="badge badge-success">{{ wallet.status || 'Actif' }}</span>
+
+            </td>
+
+          </tr>
+
+          }
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <footer class="pagination-modern">
+
+      <span>Affichage {{ firstItem() }}-{{ lastItem() }} sur {{ totalElements() }}</span>
+
+      <div class="pagination-actions">
+
+        <button type="button" (click)="previousPage()" [disabled]="!canGoPrevious()">
+
+          <i class="fa-solid fa-chevron-left"></i>
+
+          Precedent
+
+        </button>
+
+        <button type="button" (click)="nextPage()" [disabled]="!canGoNext()">
+
+          Suivant
+
+          <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+</div>

@@ -1,39 +1,368 @@
-<section class="page-header">
-  <div>
-    <p class="eyebrow">Espace client</p>
-    <h1>Dashboard</h1>
-    <p class="subtitle">{{ clientContext.phoneNumber() }} · {{ clientContext.walletCode() }}</p>
-  </div>
-  <span class="live-pill">{{ isLoading() ? 'Synchronisation...' : 'Solde en temps reel' }}</span>
-</section>
+<div class="dashboard">
 
-@if (errorMessage()) {
-  <div class="alert" role="alert">{{ errorMessage() }}</div>
-}
+  <!-- ================= HEADER ================= -->
 
-<section class="balance-panel">
-  <span>Solde actuel</span>
-  <strong>{{ balance() | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</strong>
-  <div class="quick-actions">
-    <a routerLink="/transfer">Transferer</a>
-    <a routerLink="/bills">Payer des factures</a>
-  </div>
-</section>
+  <div class="dashboard-header">
 
-<section class="chart-grid">
-  <article class="chart-panel">
-    <h2>Revenus</h2>
-    <div class="bar-track">
-      <span class="bar income" [style.width.%]="incomePercent()"></span>
+    <div>
+
+      <span class="badge-title">
+        BADWALLET
+      </span>
+
+      <h2>
+        Bonjour 👋
+      </h2>
+
+      <p>
+        {{ clientContext.phoneNumber() }}
+      </p>
+
+      <small>
+        {{ clientContext.walletCode() }}
+      </small>
+
     </div>
-    <strong>{{ incomeAmount() | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</strong>
-  </article>
 
-  <article class="chart-panel">
-    <h2>Depenses</h2>
-    <div class="bar-track">
-      <span class="bar expense" [style.width.%]="expensePercent()"></span>
+    <div class="header-right">
+
+      <button class="notification-btn">
+
+        <i class="fa-solid fa-bell"></i>
+
+      </button>
+
+      <div class="online-status">
+
+        <span class="dot"></span>
+
+        {{ isLoading() ? 'Synchronisation...' : 'En ligne' }}
+
+      </div>
+
     </div>
-    <strong>{{ expenseAmount() | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</strong>
-  </article>
-</section>
+
+  </div>
+
+  <!-- ================= ERREUR ================= -->
+
+  @if(errorMessage()){
+
+  <div class="alert-card">
+
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    {{ errorMessage() }}
+
+  </div>
+
+  }
+
+  <!-- ================= WALLET ================= -->
+
+  <div class="wallet-card">
+
+      <div>
+
+          <small>
+
+              Solde disponible
+
+          </small>
+
+          <h1>
+
+              {{ balance() | currency:'XOF':'symbol':'1.0-0':'fr-SN' }}
+
+          </h1>
+
+          <div class="wallet-footer">
+
+              <span>
+
+                  Wallet Principal
+
+              </span>
+
+              <span>
+
+                  **** **** **** 0001
+
+              </span>
+
+          </div>
+
+      </div>
+
+      <div class="wallet-logo">
+
+          <i class="fa-solid fa-wallet"></i>
+
+      </div>
+
+  </div>
+
+  <!-- ================= ACTIONS ================= -->
+
+  <h4 class="section-title">
+
+      Actions rapides
+
+  </h4>
+
+  <div class="actions-grid">
+
+      <a
+          routerLink="/deposit"
+          class="action-card">
+
+          <div class="icon purple">
+
+              <i class="fa-solid fa-arrow-down"></i>
+
+          </div>
+
+          <h5>
+
+              Dépôt
+
+          </h5>
+
+          <p>
+
+              Ajouter de l'argent
+
+          </p>
+
+      </a>
+
+      <a
+          routerLink="/withdraw"
+          class="action-card">
+
+          <div class="icon pink">
+
+              <i class="fa-solid fa-arrow-up"></i>
+
+          </div>
+
+          <h5>
+
+              Retrait
+
+          </h5>
+
+          <p>
+
+              Retirer de l'argent
+
+          </p>
+
+      </a>
+
+      <a
+          routerLink="/transfer"
+          class="action-card">
+
+          <div class="icon orange">
+
+              <i class="fa-solid fa-right-left"></i>
+
+          </div>
+
+          <h5>
+
+              Transfert
+
+          </h5>
+
+          <p>
+
+              Envoyer de l'argent
+
+          </p>
+
+      </a>
+
+      <a
+          routerLink="/bills"
+          class="action-card">
+
+          <div class="icon blue">
+
+              <i class="fa-solid fa-file-invoice"></i>
+
+          </div>
+
+          <h5>
+
+              Factures
+
+          </h5>
+
+          <p>
+
+              Régler vos factures
+
+          </p>
+
+      </a>
+
+  </div>
+
+  <!-- ================= DERNIERES TRANSACTIONS ================= -->
+
+  <div class="transactions-card">
+
+      <div class="card-header">
+
+          <h4>
+
+              Dernières transactions
+
+          </h4>
+
+          <a
+              routerLink="/transactions">
+
+              Voir tout
+
+          </a>
+
+      </div>
+
+      <table>
+
+          <thead>
+
+              <tr>
+
+                  <th>Type</th>
+
+                  <th>Description</th>
+
+                  <th>Montant</th>
+
+                  <th>Statut</th>
+
+              </tr>
+
+          </thead>
+
+          <tbody>
+
+              <tr>
+
+                  <td>
+
+                      <span class="badge deposit">
+
+                          Dépôt
+
+                      </span>
+
+                  </td>
+
+                  <td>
+
+                      Dépôt via Orange Money
+
+                  </td>
+
+                  <td class="success">
+
+                      +50 000 FCFA
+
+                  </td>
+
+                  <td>
+
+                      <span class="status success-status">
+
+                          Réussi
+
+                      </span>
+
+                  </td>
+
+              </tr>
+
+              <tr>
+
+                  <td>
+
+                      <span class="badge transfer">
+
+                          Transfert
+
+                      </span>
+
+                  </td>
+
+                  <td>
+
+                      Vers +221771234567
+
+                  </td>
+
+                  <td class="danger">
+
+                      -25 000 FCFA
+
+                  </td>
+
+                  <td>
+
+                      <span class="status success-status">
+
+                          Réussi
+
+                      </span>
+
+                  </td>
+
+              </tr>
+
+              <tr>
+
+                  <td>
+
+                      <span class="badge bill">
+
+                          Facture
+
+                      </span>
+
+                  </td>
+
+                  <td>
+
+                      Paiement SENELEC
+
+                  </td>
+
+                  <td class="danger">
+
+                      -12 500 FCFA
+
+                  </td>
+
+                  <td>
+
+                      <span class="status pending-status">
+
+                          En attente
+
+                      </span>
+
+                  </td>
+
+              </tr>
+
+          </tbody>
+
+      </table>
+
+  </div>
+
+</div>

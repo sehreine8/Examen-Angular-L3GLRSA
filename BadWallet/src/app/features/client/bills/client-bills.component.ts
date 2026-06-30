@@ -87,4 +87,11 @@ export class ClientBillsComponent implements OnInit {
         error: () => this.errorMessage.set("Le paiement des factures n'a pas pu etre effectue."),
       });
   }
+
+  getStatusBadgeClass(status: string | undefined): string {
+    const normalized = (status ?? '').toLowerCase();
+    if (normalized.includes('paye') || normalized.includes('paid')) return 'badge-paid';
+    if (normalized.includes('retard') || normalized.includes('overdue')) return 'badge-overdue';
+    return 'badge-pending';
+  }
 }

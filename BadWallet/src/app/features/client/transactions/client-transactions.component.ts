@@ -56,4 +56,20 @@ export class ClientTransactionsComponent implements OnInit {
   transactionDate(transaction: Transaction): string {
     return transaction.createdAt ?? transaction.date ?? '';
   }
+
+  getTransactionBadgeClass(type: string | undefined): string {
+    const normalized = (type ?? '').toUpperCase();
+    if (normalized === 'DEPOSIT') return 'badge-deposit';
+    if (normalized === 'WITHDRAW') return 'badge-withdraw';
+    if (normalized === 'TRANSFER') return 'badge-transfer';
+    if (normalized === 'PAYMENT') return 'badge-payment';
+    return 'badge';
+  }
+
+  getAmountClass(type: string | undefined): string {
+    const normalized = (type ?? '').toUpperCase();
+    if (normalized === 'DEPOSIT') return 'amount-success';
+    if (normalized === 'WITHDRAW' || normalized === 'TRANSFER' || normalized === 'PAYMENT') return 'amount-danger';
+    return '';
+  }
 }

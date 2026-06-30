@@ -1,72 +1,209 @@
-<section class="page-header">
-  <div>
-    <p class="eyebrow">Espace agent</p>
-    <h1>Creer un portefeuille</h1>
-    <p class="subtitle">Inscription d'un nouveau client BadWallet.</p>
+<div class="wallet-create-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header-modern">
+
+    <div>
+
+      <span class="badge-title">
+        BADWALLET
+      </span>
+
+      <h2>
+        Creer un portefeuille
+      </h2>
+
+      <p>
+        Inscription d'un nouveau client BadWallet.
+      </p>
+
+    </div>
+
+    <a class="back-btn" routerLink="/admin/wallets">
+      <i class="fa-solid fa-arrow-left"></i>
+      Retour au listing
+    </a>
+
   </div>
 
-  <a class="back-link" routerLink="/admin/wallets">Retour au listing</a>
-</section>
+  <!-- ================= ERREUR / SUCCES ================= -->
 
-@if (errorMessage()) {
-  <div class="alert error" role="alert">{{ errorMessage() }}</div>
-}
+  @if (errorMessage()) {
 
-@if (successMessage()) {
-  <div class="alert success" role="status">{{ successMessage() }}</div>
-}
+  <div class="alert-card-modern error">
 
-<form class="form-panel" [formGroup]="walletForm" (ngSubmit)="submit()">
-  <div class="form-grid">
-    <label>
-      <span>Numero de telephone</span>
-      <app-phone-input formControlName="phoneNumber"></app-phone-input>
-      @if (hasError('phoneNumber')) {
-        <small>Format attendu : +221 ou +33 suivi du bon nombre de chiffres.</small>
-      }
-    </label>
+    <i class="fa-solid fa-circle-exclamation"></i>
 
-    <label>
-      <span>Email</span>
-      <input type="email" formControlName="email" placeholder="client@email.com" />
-      @if (hasError('email')) {
-        <small>Adresse email obligatoire et valide.</small>
-      }
-    </label>
+    {{ errorMessage() }}
 
-    <label>
-      <span>Code portefeuille</span>
-      <input type="text" formControlName="code" placeholder="WLT-XXXX" readonly />
-      @if (hasError('code')) {
-        <small>Le code est obligatoire.</small>
-      }
-    </label>
-
-    <label>
-      <span>Devise</span>
-      <select formControlName="currency">
-        <option value="XOF">XOF</option>
-        <option value="EUR">EUR</option>
-        <option value="USD">USD</option>
-      </select>
-      @if (hasError('currency')) {
-        <small>La devise est obligatoire.</small>
-      }
-    </label>
-
-    <label class="balance-field">
-      <span>Solde initial</span>
-      <input type="number" formControlName="initialBalance" min="0" step="500" />
-      @if (hasError('initialBalance')) {
-        <small>Le solde initial doit etre superieur ou egal a 0.</small>
-      }
-    </label>
   </div>
 
-  <footer class="form-actions">
-    <button class="secondary-button" type="button" routerLink="/admin/wallets">Annuler</button>
-    <button class="primary-button" type="submit" [disabled]="isSubmitting()">
-      {{ isSubmitting() ? 'Creation...' : 'Creer le portefeuille' }}
-    </button>
-  </footer>
-</form>
+  }
+
+  @if (successMessage()) {
+
+  <div class="alert-card-modern success">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    {{ successMessage() }}
+
+  </div>
+
+  }
+
+  <!-- ================= FORMULAIRE ================= -->
+
+  <div class="form-card">
+
+    <h4 class="section-title">
+      Informations du portefeuille
+    </h4>
+
+    <form [formGroup]="walletForm" (ngSubmit)="submit()">
+
+      <div class="form-grid">
+
+        <label class="full-width">
+
+          <span>Numero de telephone</span>
+
+          <app-phone-input formControlName="phoneNumber"></app-phone-input>
+
+          @if (hasError('phoneNumber')) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Format attendu : +221 ou +33 suivi du bon nombre de chiffres.
+
+          </small>
+
+          }
+
+        </label>
+
+        <label>
+
+          <span>Email</span>
+
+          <input type="email" formControlName="email" placeholder="client@email.com" />
+
+          @if (hasError('email')) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Adresse email obligatoire et valide.
+
+          </small>
+
+          }
+
+        </label>
+
+        <label>
+
+          <span>Code portefeuille</span>
+
+          <input type="text" formControlName="code" placeholder="WLT-XXXX" readonly />
+
+          @if (hasError('code')) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Le code est obligatoire.
+
+          </small>
+
+          }
+
+        </label>
+
+        <label>
+
+          <span>Devise</span>
+
+          <select formControlName="currency">
+
+            <option value="XOF">XOF</option>
+
+            <option value="EUR">EUR</option>
+
+            <option value="USD">USD</option>
+
+          </select>
+
+          @if (hasError('currency')) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            La devise est obligatoire.
+
+          </small>
+
+          }
+
+        </label>
+
+        <label>
+
+          <span>Solde initial</span>
+
+          <input type="number" formControlName="initialBalance" min="0" step="500" />
+
+          @if (hasError('initialBalance')) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Le solde initial doit etre superieur ou egal a 0.
+
+          </small>
+
+          }
+
+        </label>
+
+      </div>
+
+      <footer class="form-actions-modern">
+
+        <button class="cancel-btn" type="button" routerLink="/admin/wallets">
+          <i class="fa-solid fa-xmark"></i>
+          Annuler
+        </button>
+
+        <button class="submit-btn" type="submit" [disabled]="isSubmitting()">
+
+          @if (isSubmitting()) {
+
+          <i class="fa-solid fa-spinner fa-spin"></i>
+
+          Creation...
+
+          } @else {
+
+          <i class="fa-solid fa-check"></i>
+
+          Creer le portefeuille
+
+          }
+
+        </button>
+
+      </footer>
+
+    </form>
+
+  </div>
+
+</div>

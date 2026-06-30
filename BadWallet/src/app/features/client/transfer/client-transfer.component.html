@@ -1,42 +1,135 @@
-<section class="page-header">
-  <div>
-    <p class="eyebrow">Espace client</p>
-    <h1>Transfert d'argent</h1>
-    <p class="subtitle">Expediteur: {{ clientContext.phoneNumber() }}</p>
+<div class="transfer-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header-modern">
+
+    <div>
+
+      <span class="badge-title">
+        BADWALLET
+      </span>
+
+      <h2>
+        Transfert d'argent
+      </h2>
+
+      <p>
+        Expediteur: {{ clientContext.phoneNumber() }}
+      </p>
+
+    </div>
+
+    <div class="balance-card">
+
+      <small>Solde disponible</small>
+
+      <strong>{{ balance() | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</strong>
+
+    </div>
+
   </div>
-  <strong class="balance">{{ balance() | currency: 'XOF' : 'symbol' : '1.0-0' : 'fr-SN' }}</strong>
-</section>
 
-@if (errorMessage()) {
-  <div class="alert error" role="alert">{{ errorMessage() }}</div>
-}
+  <!-- ================= ERREUR / SUCCES ================= -->
 
-@if (successMessage()) {
-  <div class="alert success" role="status">{{ successMessage() }}</div>
-}
+  @if (errorMessage()) {
 
-<form class="form-panel" [formGroup]="transferForm" (ngSubmit)="submit()">
-  <label>
-    <span>Numero destinataire</span>
-    <input type="tel" formControlName="receiverPhone" placeholder="+221770000002" />
-    @if (hasError('receiverPhone')) {
-      <small>Format attendu: +221 suivi de 9 chiffres.</small>
-    }
-  </label>
+  <div class="alert-card-modern error">
 
-  <label>
-    <span>Montant</span>
-    <input type="number" formControlName="amount" min="1" step="500" />
-    @if (hasError('amount')) {
-      <small>Le montant doit etre superieur a 0.</small>
-    }
-  </label>
+    <i class="fa-solid fa-circle-exclamation"></i>
 
-  <button type="submit" [disabled]="isSubmitting()">
-    @if (isSubmitting()) {
-      Transfert...
-    } @else {
-      Envoyer l'argent
-    }
-  </button>
-</form>
+    {{ errorMessage() }}
+
+  </div>
+
+  }
+
+  @if (successMessage()) {
+
+  <div class="alert-card-modern success">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    {{ successMessage() }}
+
+  </div>
+
+  }
+
+  <!-- ================= FORMULAIRE ================= -->
+
+  <div class="form-card">
+
+    <h4 class="section-title">
+      Details du transfert
+    </h4>
+
+    <form [formGroup]="transferForm" (ngSubmit)="submit()">
+
+      <div class="form-grid">
+
+        <label class="full-width">
+
+          <span>Numero destinataire</span>
+
+          <input type="tel" formControlName="receiverPhone" placeholder="+221770000002" />
+
+          @if (hasError('receiverPhone')) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Format attendu: +221 suivi de 9 chiffres.
+
+          </small>
+
+          }
+
+        </label>
+
+        <label class="full-width">
+
+          <span>Montant (FCFA)</span>
+
+          <input type="number" formControlName="amount" min="1" step="500" />
+
+          @if (hasError('amount')) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Le montant doit etre superieur a 0.
+
+          </small>
+
+          }
+
+        </label>
+
+      </div>
+
+      <button type="submit" [disabled]="isSubmitting()" class="submit-btn">
+
+        @if (isSubmitting()) {
+
+        <i class="fa-solid fa-spinner fa-spin"></i>
+
+        Transfert en cours...
+
+        } @else {
+
+        <i class="fa-solid fa-paper-plane"></i>
+
+        Envoyer l'argent
+
+        }
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

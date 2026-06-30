@@ -1,122 +1,349 @@
-<section class="page-header">
-  <div>
-    <p class="eyebrow">Espace agent</p>
-    <h1>Recherche & operations</h1>
-    <p class="subtitle">Retrouvez un client par telephone, puis effectuez un depot ou un retrait.</p>
+<div class="operations-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header-modern">
+
+    <div>
+
+      <span class="badge-title">
+        BADWALLET
+      </span>
+
+      <h2>
+        Recherche & operations
+      </h2>
+
+      <p>
+        Retrouvez un client par telephone, puis effectuez un depot ou un retrait.
+      </p>
+
+    </div>
+
   </div>
-</section>
 
-<section class="search-panel">
-  <form class="search-form" [formGroup]="searchForm" (ngSubmit)="searchWallet()">
-    <label>
-      <span>Numero de telephone</span>
-      <input type="tel" formControlName="phoneNumber" placeholder="+221770000003" />
-      @if (hasSearchError()) {
-        <small>Format attendu: +221 suivi de 9 chiffres.</small>
-      }
-    </label>
+  <!-- ================= RECHERCHE ================= -->
 
-    <button type="submit" [disabled]="isSearching()">
-      {{ isSearching() ? 'Recherche...' : 'Rechercher' }}
-    </button>
-  </form>
+  <div class="search-card">
 
-  @if (searchError()) {
-    <div class="alert error" role="alert">{{ searchError() }}</div>
-  }
-</section>
+    <h4 class="section-title">
+      Rechercher un portefeuille
+    </h4>
 
-@if (wallet(); as selectedWallet) {
-  <section class="details-panel">
-    <div class="details-header">
-      <div>
-        <p class="eyebrow">Portefeuille trouve</p>
-        <h2>{{ selectedWallet.code || selectedWallet.id || 'Client BadWallet' }}</h2>
+    <form class="search-form" [formGroup]="searchForm" (ngSubmit)="searchWallet()">
+
+      <div class="search-row">
+
+        <label>
+
+          <span>Numero de telephone</span>
+
+          <input type="tel" formControlName="phoneNumber" placeholder="+221770000003" />
+
+          @if (hasSearchError()) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Format attendu: +221 suivi de 9 chiffres.
+
+          </small>
+
+          }
+
+        </label>
+
+        <button class="search-btn" type="submit" [disabled]="isSearching()">
+
+          @if (isSearching()) {
+
+          <i class="fa-solid fa-spinner fa-spin"></i>
+
+          Recherche...
+
+          } @else {
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          Rechercher
+
+          }
+
+        </button>
+
       </div>
-      <strong class="balance">
-        {{ currentBalance() | currency: (selectedWallet.currency || 'XOF') : 'symbol' : '1.0-0' : 'fr-SN' }}
-      </strong>
+
+    </form>
+
+    @if (searchError()) {
+
+    <div class="alert-card-modern error">
+
+      <i class="fa-solid fa-circle-exclamation"></i>
+
+      {{ searchError() }}
+
+    </div>
+
+    }
+
+  </div>
+
+  <!-- ================= DETAILS PORTEFEUILLE ================= -->
+
+  @if (wallet(); as selectedWallet) {
+
+  <div class="wallet-details-card">
+
+    <div class="details-header">
+
+      <div>
+
+        <p class="eyebrow">Portefeuille trouve</p>
+
+        <h3>{{ selectedWallet.code || selectedWallet.id || 'Client BadWallet' }}</h3>
+
+      </div>
+
+      <div class="wallet-balance">
+
+        <small>Solde actuel</small>
+
+        <strong>{{ currentBalance() | currency: (selectedWallet.currency || 'XOF') : 'symbol' : '1.0-0' : 'fr-SN' }}</strong>
+
+      </div>
+
     </div>
 
     <dl class="details-grid">
+
       <div>
+
         <dt>Telephone</dt>
+
         <dd>{{ selectedWallet.phoneNumber || '-' }}</dd>
+
       </div>
+
       <div>
+
         <dt>Email</dt>
+
         <dd>{{ selectedWallet.email || '-' }}</dd>
+
       </div>
+
       <div>
+
         <dt>Devise</dt>
+
         <dd>{{ selectedWallet.currency || 'XOF' }}</dd>
+
       </div>
+
       <div>
+
         <dt>Statut</dt>
-        <dd>{{ selectedWallet.status || 'Actif' }}</dd>
+
+        <dd>
+
+          <span class="badge badge-success">{{ selectedWallet.status || 'Actif' }}</span>
+
+        </dd>
+
       </div>
+
       <div>
+
         <dt>Creation</dt>
+
         <dd>{{ selectedWallet.createdAt ? (selectedWallet.createdAt | date: 'dd/MM/yyyy') : '-' }}</dd>
+
       </div>
+
     </dl>
-  </section>
+
+  </div>
+
+  <!-- ================= MESSAGES ================= -->
 
   @if (operationMessage()) {
-    <div class="alert success" role="status">{{ operationMessage() }}</div>
+
+  <div class="alert-card-modern success">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    {{ operationMessage() }}
+
+  </div>
+
   }
 
   @if (operationError()) {
-    <div class="alert error" role="alert">{{ operationError() }}</div>
+
+  <div class="alert-card-modern error">
+
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    {{ operationError() }}
+
+  </div>
+
   }
 
-  <section class="operations-grid">
-    <form class="operation-panel" [formGroup]="depositForm" (ngSubmit)="deposit()">
-      <div>
-        <p class="eyebrow">Credit</p>
-        <h2>Depot</h2>
+  <!-- ================= OPERATIONS ================= -->
+
+  <div class="operations-grid">
+
+    <div class="operation-card">
+
+      <div class="operation-header">
+
+        <div>
+
+          <p class="eyebrow">Credit</p>
+
+          <h4>Depot</h4>
+
+        </div>
+
+        <div class="operation-icon deposit-icon">
+          <i class="fa-solid fa-arrow-down"></i>
+        </div>
+
       </div>
 
-      <label>
-        <span>Montant</span>
-        <input type="number" formControlName="amount" min="1" step="500" />
-        @if (hasDepositAmountError()) {
-          <small>Le montant doit etre superieur a 0.</small>
-        }
-      </label>
+      <form [formGroup]="depositForm" (ngSubmit)="deposit()">
 
-      <label>
-        <span>Methode de paiement</span>
-        <select formControlName="paymentMethod">
-          <option value="CREDIT_CARD">Carte bancaire</option>
-          <option value="WALLET_TARGET">Wallet cible</option>
-        </select>
-      </label>
+        <label>
 
-      <button class="primary-button" type="submit" [disabled]="isDepositing()">
-        {{ isDepositing() ? 'Depot...' : 'Effectuer le depot' }}
-      </button>
-    </form>
+          <span>Montant</span>
 
-    <form class="operation-panel" [formGroup]="withdrawForm" (ngSubmit)="withdraw()">
-      <div>
-        <p class="eyebrow">Debit</p>
-        <h2>Retrait</h2>
+          <input type="number" formControlName="amount" min="1" step="500" />
+
+          @if (hasDepositAmountError()) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Le montant doit etre superieur a 0.
+
+          </small>
+
+          }
+
+        </label>
+
+        <label>
+
+          <span>Methode de paiement</span>
+
+          <select formControlName="paymentMethod">
+
+            <option value="CREDIT_CARD">Carte bancaire</option>
+
+            <option value="WALLET_TARGET">Wallet cible</option>
+
+          </select>
+
+        </label>
+
+        <button class="deposit-btn" type="submit" [disabled]="isDepositing()">
+
+          @if (isDepositing()) {
+
+          <i class="fa-solid fa-spinner fa-spin"></i>
+
+          Depot...
+
+          } @else {
+
+          <i class="fa-solid fa-check"></i>
+
+          Effectuer le depot
+
+          }
+
+        </button>
+
+      </form>
+
+    </div>
+
+    <div class="operation-card">
+
+      <div class="operation-header">
+
+        <div>
+
+          <p class="eyebrow">Debit</p>
+
+          <h4>Retrait</h4>
+
+        </div>
+
+        <div class="operation-icon withdraw-icon">
+          <i class="fa-solid fa-arrow-up"></i>
+        </div>
+
       </div>
 
-      <label>
-        <span>Montant</span>
-        <input type="number" formControlName="amount" min="1" step="500" />
-        @if (hasWithdrawAmountError()) {
-          <small>Le montant doit etre superieur a 0.</small>
-        }
-      </label>
+      <form [formGroup]="withdrawForm" (ngSubmit)="withdraw()">
 
-      <p class="hint">Le retrait sera execute pour {{ selectedWallet.phoneNumber }}.</p>
+        <label>
 
-      <button class="danger-button" type="submit" [disabled]="isWithdrawing()">
-        {{ isWithdrawing() ? 'Retrait...' : 'Effectuer le retrait' }}
-      </button>
-    </form>
-  </section>
-}
+          <span>Montant</span>
+
+          <input type="number" formControlName="amount" min="1" step="500" />
+
+          @if (hasWithdrawAmountError()) {
+
+          <small class="error-text">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Le montant doit etre superieur a 0.
+
+          </small>
+
+          }
+
+        </label>
+
+        <p class="hint">
+
+          <i class="fa-solid fa-info-circle"></i>
+
+          Le retrait sera execute pour {{ selectedWallet.phoneNumber }}.
+
+        </p>
+
+        <button class="withdraw-btn" type="submit" [disabled]="isWithdrawing()">
+
+          @if (isWithdrawing()) {
+
+          <i class="fa-solid fa-spinner fa-spin"></i>
+
+          Retrait...
+
+          } @else {
+
+          <i class="fa-solid fa-check"></i>
+
+          Effectuer le retrait
+
+          }
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  }
+
+</div>
